@@ -31,19 +31,19 @@ def equalize_lengths(a: any, b: any) -> tuple[any, any]:
 
     Never change 'a'.
     """
-    logger.debug(f"equalize_lengths(a:{type(a)}={a}, b:{type(b)}={b})")
+    # logger.debug(f"equalize_lengths(a:{type(a)}={a}, b:{type(b)}={b})")
 
     if len(b) == 1:
-        logger.debug("equalize_lengths():single byte b")
+        # logger.debug("equalize_lengths():single byte b")
         return (a, b * len(a))  # repeat b to the length of a
     elif len(a) == len(b):
-        logger.debug("equalize_lengths():NO OP")
+        # logger.debug("equalize_lengths():NO OP")
         return (a, b)
     elif len(b) > len(a):
-        logger.debug("equalize_lengths():truncating b to the length of a")
+        # logger.debug("equalize_lengths():truncating b to the length of a")
         return (a, b[: len(a)])  # truncate b to the length of a
     else:  # 1 < b < a
-        logger.debug("equalize_lengths():repeating b to length of a")
+        # logger.debug("equalize_lengths():repeating b to length of a")
         _b = b * (1 + (len(a) // len(b)))  # repeat b to at least the length of a
         return (a, _b[: len(a)])  # truncate b to the length of a
 
@@ -113,12 +113,17 @@ def single_byte_xor_solve(ciphertext: Ciphertext, count: int = 3) -> tuple:
     # score the results
     for key, [plaintext, letter_count, score] in result.items():
         if not letter_count:
-            logger.info("skip key '%s' because no letters found", key.encode())
-            logger.debug("skipped result '%s'", result[key])
+            logger.info(
+                "single_byte_xor_solve: skip key '%s' because no letters found",
+                key.encode(),
+            )
+            logger.debug("single_byte_xor_solve: skipped result '%s'", result[key])
 
             continue
         # determine order of frequency of letters in the plaintext
-        logger.debug("key '%s', plaintext '%s'", key.encode(), plaintext)
+        logger.debug(
+            "single_byte_xor_solve: key '%s', plaintext '%s'", key.encode(), plaintext
+        )
         freq_ord = analysis.frequency_order(
             letter_count
         )  # e.g. 'ATCDKNWBEFGHIJLMOPQRSUVXYZ'
@@ -129,7 +134,7 @@ def single_byte_xor_solve(ciphertext: Ciphertext, count: int = 3) -> tuple:
         result[key] = [plaintext, freq_ord, score]
 
     sort_keys = sorted(result, key=lambda k: result[k][2], reverse=True)
-    logger.debug("sorted keys: %s", sort_keys)
+    logger.debug("single_byte_xor_solve: sorted keys: %s", sort_keys)
 
     # result = (k, [result[k] for k in sort_keys])
     _result = []
@@ -137,7 +142,7 @@ def single_byte_xor_solve(ciphertext: Ciphertext, count: int = 3) -> tuple:
         _result.append((k, result[k]))
     final_result = tuple(_result)
     # breakpoint()
-    logger.info("single_byte_xor_solve: return %s", final_result)
+    logger.info("single_byte_xor_solve: return %s", [k for k, v in final_result[:3]])
     return final_result[:count]  # TODO rename
 
 

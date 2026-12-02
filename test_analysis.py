@@ -3,8 +3,13 @@ import unittest
 import logging
 from string import ascii_uppercase
 
-from analysis import ETAOIN, letter_counter, frequency_order, freq_scoring
-
+from analysis import (
+    ETAOIN,
+    letter_counter,
+    frequency_order,
+    freq_scoring,
+    hamming_distance,
+)
 
 class TestLetterCounter(unittest.TestCase):
     def setUp(self):
@@ -129,6 +134,33 @@ class TestFreqScoring(unittest.TestCase):
     def test_ascii_uppercase(self):
         # ABCDEF ∩ ETAOIN = A,E (2); UVWXYZ ∩ VKJXQZ = V,X,Z (3)
         self.assertEqual(freq_scoring(ascii_uppercase), 5)
+
+
+class TestHamm(unittest.TestCase):
+    """Bit-level Hamming distance — must not confuse unequal bytes with unequal bits."""
+
+    def test_cryptopals_example(self):
+        self.assertEqual(hamming_distance(b"this is a test", b"wokka wokka!!!"), 37)
+
+    def test_identical_is_zero(self):
+        self.assertEqual(hamming_distance(b"identical", b"identical"), 0)
+        self.assertEqual(hamming_distance(b"\x00\xff", b"\x00\xff"), 0)
+
+    def test_all_bits_differ_in_one_byte(self):
+        # Byte inequality would wrongly report 1; bit distance is 8.
+        self.assertEqual(hamming_distance(b"\x00", b"\xff"), 8)
+
+    def test_all_bits_differ_across_multiple_bytes(self):
+        # Byte inequality would wrongly report 2; bit distance is 16.
+        self.assertEqual(hamming_distance(b"\x00\x00", b"\xff\xff"), 16)
+
+    def test_single_bit_difference(self):
+        # 0x41 = 01000001, 0x43 = 01000011 — necessary but not sufficient alone.
+        self.assertEqual(hamming_distance(b"A", b"C"), 1)
+
+    def test_known_popcount_pattern(self):
+        # 0x0f ^ 0xf0 = 0xff → 8 bits; 0xaa ^ 0x00 = 0xaa → 4 bits
+        self.assertEqual(hamming_distance(b"\x0f\xaa", b"\xf0\x00"), 8 + 4)
 
 
 if __name__ == "__main__":  # pragma: no cover

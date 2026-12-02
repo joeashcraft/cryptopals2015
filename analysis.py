@@ -73,6 +73,7 @@ def frequency_order(letter_count: dict) -> str:
 
 
 def freq_scoring(freq_ordered: str, plaintext: str = None) -> int:
+    # TODO maybe chi-squared test would be better? https://web.archive.org/web/20150218203349/http://practicalcryptography.com/cryptanalysis/text-characterisation/chi-squared-statistic/
     """Returns an integer score of how closely the input matches normal English character frequency distribution ("ETAOIN").
 
     Scoring algorithm: 1 point for each of the first 6 characters which are
@@ -88,6 +89,7 @@ def freq_scoring(freq_ordered: str, plaintext: str = None) -> int:
     Returns:
       integer score of 0 to 12 (inclusive) or 100
     """
+
     _func = "freq_scoring"  # function name
     logger.debug(f"{_func}({freq_ordered[:6]}...{freq_ordered[-6:]})")
 
@@ -121,34 +123,21 @@ def freq_scoring(freq_ordered: str, plaintext: str = None) -> int:
     return score
 
 
-def hamming_distance(string_a: bytes, string_b: bytes) -> int:  # set1_ch6
-    """returns the bit-level Hamming distance between two strings."""
+def hamming_distance(a: bytes, b: bytes) -> int:  # set1_ch6
+    """returns the bit-level Hamming distance between two byte-objects."""
     # 2. Write a function to compute the edit distance/Hamming distance between two strings. The Hamming distance is just the number of differing bits. The distance between:
     #         `this is a test`
     #     and
     #         `wokka wokka!!!`
     #     is 37. Make sure your code agrees before you proceed.
 
-    _string_a = string_a
-    _string_b = string_b
-    # ensure input is bytes
-    if type(_string_a) != bytes:
-        _string_a = ascii_to_binary(_string_a)
-    if type(_string_b) != bytes:
-        _string_b = ascii_to_binary(_string_b)
+    import utils
 
-    diff_pointer = ""
-    for bit1, bit2 in zip(_string_a, _string_b):
-        if bit1 != bit2:
-            diff_pointer += "^"
-        else:
-            diff_pointer += " "
-    logging.debug("set1_ch6:hamming_distance(): string_a    : %s", _string_a)
-    logging.debug("set1_ch6:hamming_distance(): string_b    : %s", _string_b)
-    logging.debug("set1_ch6:hamming_distance(): diff_pointer: %s", diff_pointer)
-    logging.debug(
-        "set1_ch6:hamming_distance() returns: %d",
-        sum(bit1 != bit2 for bit1, bit2 in zip(_string_a, _string_b)),
-    )
+    assert all(
+        (isinstance(a, bytes), isinstance(b, bytes))
+    ), "hamming_distance() expects bytes, got %s" % [type(x) for x in [a, b]]
 
-    return sum(bit1 != bit2 for bit1, bit2 in zip(_string_a, _string_b))
+    result = 0
+    for x in utils.xor(a, b):
+        result += int(x).bit_count()
+    return result

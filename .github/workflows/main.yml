@@ -8,9 +8,9 @@ jobs:
         uses: actions/checkout@master
 
       - name: Setup Python
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@v7
         with:
-          python-version: '3.8'
+          python-version: '3.14'
 
       - name: Run unittests
         run: python3 -m unittest discover --pattern '*test.py'

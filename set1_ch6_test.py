@@ -1,0 +1,56 @@
+#!env python3
+
+import unittest
+import logging
+
+import set1_ch6
+
+class TestSequenceFunctions(unittest.TestCase):
+
+    def setUp(self):
+        self.string_a = "this is a test"
+        self.string_b = "wokka wokka!!!"
+        self.plaintext = """Burning 'em, if you ain't quick and nimble
+I go crazy when I hear a cymbal"""
+        self.key = "ICE"
+        self.ciphertext = """0b3637272a2b2e63622c2e69692a23693a2a3c6324202d623d63343c2a26226324272765272a282b2f20430a652e2c652a3124333a653e2b2027630c692b20283165286326302e27282f"""
+
+    def test_guess_keysize(self):
+        self.assertEqual(
+            set1_ch6.guess_keysize(
+                bytes.fromhex(self.ciphertext), key_size_max=5, best_guesses=3
+            ),
+            [[4, 2.5416666666666665], [2, 2.75], [3, 2.9444444444444446]],
+        )
+
+    def test_blocks_by_keysize(self):
+        self.ciphertext = b"abcdefghijkl"
+        self.assertEqual(
+            set1_ch6.blocks_by_keysize(self.ciphertext, keysize=3),
+            [b"abc", b"def", b"ghi", b"jkl"],
+        )
+        self.assertEqual(
+            set1_ch6.blocks_by_keysize(self.ciphertext, keysize=5),
+            [b"abcde", b"fghij", b"kl"],
+        )
+
+    def test_transpose_blocks(self):
+        blocks = [b"abc", b"def", b"ghi", b"jkl"]
+        self.assertEqual(set1_ch6.transpose_blocks(blocks), [b"adgj", b"behk", b"cfil"])
+        self.assertEqual(
+            set1_ch6.transpose_blocks(
+                set1_ch6.blocks_by_keysize(b"abcdefghijkl", keysize=3)
+            ),
+            [b"adgj", b"behk", b"cfil"],
+        )
+
+    # def test_main(self):
+    #     self.assertEqual(
+    #         ch6(puzzle_input_filename='set1_ch6-input.txt', key_size_max=5),
+    #         self.string_a
+    #     )
+
+if __name__ == '__main__':
+    logging.basicConfig(level=logging.DEBUG)
+
+    unittest.main(argv=['first-arg-is-ignored'], exit=False)

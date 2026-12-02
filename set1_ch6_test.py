@@ -18,15 +18,9 @@ I go crazy when I hear a cymbal"""
     def test_guess_keysize(self):
         self.assertEqual(
             set1_ch6.guess_keysize(
-                self.ciphertext.encode(), key_size_max=5, best_guesses=3
+                bytes.fromhex(self.ciphertext), key_size_max=5, best_guesses=3
             ),
-            (
-                [
-                    [3, 2.0],
-                    [4, 2.0],
-                    [5, 2.0],
-                ]
-            ),
+            [[4, 2.5416666666666665], [2, 2.75], [3, 2.9444444444444446]],
         )
 
     def test_blocks_by_keysize(self):

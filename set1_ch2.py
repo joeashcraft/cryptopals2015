@@ -5,6 +5,8 @@ import sys
 import logging
 from helpers import hex_xor
 
+logger = logging.getLogger(__name__)
+
 if __name__ == "__main__":  # pragma: no cover
     logging.basicConfig(level=logging.DEBUG)
 
@@ -15,6 +17,6 @@ if __name__ == "__main__":  # pragma: no cover
         one = "1c0111001f010100061a024b53535009181c"
         two = "686974207468652062756c6c277320657965"
 
-    logging.debug(f"one={one}")
-    logging.debug(f"two={two}")
+    logger.debug("one=%s", one)
+    logger.debug("two=%s", two)
     print(hex_xor(one, two).hex())

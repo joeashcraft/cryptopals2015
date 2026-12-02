@@ -22,7 +22,7 @@ logger = logging.getLogger(__name__)
 def main(puzzle_input_filename: str):
     with open(puzzle_input_filename, 'r') as f:
         puzzle_input = f.read().splitlines()
-    logger.info('main(): read %s lines of puzzle input', len(puzzle_input))
+    logger.info("main(): read %s lines of puzzle input", len(puzzle_input))
     # for line in puzzle_input:
     # do utils.single_byte_xor_solve() for each line
     # return the top 3 results by score

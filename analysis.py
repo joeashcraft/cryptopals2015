@@ -17,10 +17,12 @@ def letter_counter(message) -> [dict, bool]:
 
     Today I discovered https://inventwithpython.com/cracking/chapter19.html
     """
-    logger.debug(f"letter_counter(message={message[:3]}... {type(message)})")
+    logger.debug(
+        "letter_counter(message=%s... %s)", message[:3], type(message)
+    )
     if isinstance(message, bytes):
         # decode bytes to ascii string, replace non-ascii with '?'
-        logger.debug(f"letter_counter() decoding bytes to ascii string")
+        logger.debug("letter_counter() decoding bytes to ascii string")
         _message = message.decode("ascii", errors="replace").upper()
     else:
         _message = message.upper()
@@ -34,18 +36,18 @@ def letter_counter(message) -> [dict, bool]:
         "Y": 0, "Z": 0,
     }
 
-    logger.debug(f"letter_counter() message: {_message}")
+    logger.debug("letter_counter() message: %s", _message)
     for char in _message:
-        # logger.debug(f"letter_counter() char: {char} {type(char)}")
+        # logger.debug("letter_counter() char: %s %s", char, type(char))
         if char in _letter_count:  # avoid punctuation
             _letter_count[char] += 1
 
-    # logger.debug(f"letter_counter() {_letter_count}")
+    # logger.debug("letter_counter() %s", _letter_count)
     if max([v for k, v in _letter_count.items()]) > 0:
-        logger.debug(f"letter_counter() returns: {_letter_count}")
+        logger.debug("letter_counter() returns: %s", _letter_count)
         return _letter_count
     else:
-        logger.debug(f"letter_counter() no letters found")
+        logger.debug("letter_counter() no letters found")
         return False
 
 
@@ -91,14 +93,16 @@ def freq_scoring(freq_ordered: str, plaintext: str = None) -> int:
     """
 
     _func = "freq_scoring"  # function name
-    logger.debug(f"{_func}({freq_ordered[:6]}...{freq_ordered[-6:]})")
+    logger.debug(
+        "%s(%s...%s)", _func, freq_ordered[:6], freq_ordered[-6:]
+    )
 
     if freq_ordered == ETAOIN:
         # just in case the input is perfect, quit early
-        logger.debug(f"{_func}() match ETAOIN: 100")
+        logger.debug("%s() match ETAOIN: 100", _func)
         return 100
     if freq_ordered == ascii_uppercase:
-        logger.debug(f"{_func}() match ascii_uppercase: 5")
+        logger.debug("%s() match ascii_uppercase: 5", _func)
 
     score = 0
     for common_letter in freq_ordered[:6]:
@@ -116,10 +120,12 @@ def freq_scoring(freq_ordered: str, plaintext: str = None) -> int:
         logger.debug("%s() plaintext='%s'", _func, plaintext)
         for c in plaintext:
             if not chr(c) in printable:
-                logger.debug("{_func}() plaintext byte '%s' not printable", (c))
+                logger.debug(
+                    "%s() plaintext byte '%s' not printable", _func, c
+                )
                 score -= 1
 
-    logger.debug(f"{_func}() returns: {score}")
+    logger.debug("%s() returns: %s", _func, score)
     return score
 
 

@@ -31,19 +31,19 @@ def equalize_lengths(a: any, b: any) -> tuple[any, any]:
 
     Never change 'a'.
     """
-    # logger.debug(f"equalize_lengths(a:{type(a)}={a}, b:{type(b)}={b})")
+    # logger.debug("equalize_lengths(a:%s=%s, b:%s=%s)", type(a), a, type(b), b)
 
     if len(b) == 1:
-        # logger.debug("equalize_lengths():single byte b")
+        # logger.debug("equalize_lengths(): single byte b")
         return (a, b * len(a))  # repeat b to the length of a
     elif len(a) == len(b):
-        # logger.debug("equalize_lengths():NO OP")
+        # logger.debug("equalize_lengths(): NO OP")
         return (a, b)
     elif len(b) > len(a):
-        # logger.debug("equalize_lengths():truncating b to the length of a")
+        # logger.debug("equalize_lengths(): truncating b to the length of a")
         return (a, b[: len(a)])  # truncate b to the length of a
     else:  # 1 < b < a
-        # logger.debug("equalize_lengths():repeating b to length of a")
+        # logger.debug("equalize_lengths(): repeating b to length of a")
         _b = b * (1 + (len(a) // len(b)))  # repeat b to at least the length of a
         return (a, _b[: len(a)])  # truncate b to the length of a
 
@@ -158,10 +158,10 @@ def repeating_key_xor(plaintext: bytes, key: bytes) -> bytes:
         (bytes) the result
     """
     ciphertext = []
-    logging.debug("repeating_key_xor(): plaintext: %s, key: %s", plaintext, key)
+    logger.debug("repeating_key_xor(): plaintext: %s, key: %s", plaintext, key)
 
     for i, byte in enumerate(plaintext):
-        logging.debug(
+        logger.debug(
             "  for( i: %3d,  byte: %3d (%s), key: %s (%s) )",
             i,
             byte,
@@ -171,7 +171,9 @@ def repeating_key_xor(plaintext: bytes, key: bytes) -> bytes:
         )
 
         ciphertext.append(byte ^ key[i % len(key)])
-        logging.debug("    ciphertext: %s (%s)", ciphertext[-1], hex(ciphertext[-1]))
+        logger.debug(
+            "    ciphertext: %s (%s)", ciphertext[-1], hex(ciphertext[-1])
+        )
 
     logger.info("repeating_key_xor() returns %s bytes", len(ciphertext))
     return bytes(ciphertext)

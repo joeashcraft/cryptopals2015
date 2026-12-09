@@ -147,3 +147,27 @@ def hamming_distance(a: bytes, b: bytes) -> int:  # set1_ch6
     for x in utils.xor(a, b):
         result += int(x).bit_count()
     return result
+
+
+def has_repeat_chunks(input: bytes, chunk_size: int = 16) -> bool:
+    """return true if input has any chunk_size-length patterns."""
+    assert len(input) % chunk_size == 0, "input length must be factor of chunk_size"
+
+    # split to chunks
+    chunks = []  # list of bytes-objects
+    logger.debug(
+        "input length %d, expect %d chunks" % (len(input), int(len(input) / chunk_size))
+    )
+
+    for jj in range(0, (int(len(input) / chunk_size))):
+        x = jj * chunk_size
+        y = (jj + 1) * chunk_size
+        chunks.append(input[x:y])
+        logger.debug("  chunk: %s (len %d)" % ([input[x:y]], len(input[x:y])))
+
+    # look for patterns
+    for chunk in chunks:
+        if input.count(chunk) > 1:
+            logger.info("FOUND %d occurrences of %r" % (input.count(chunk), chunk))
+            return True
+    return False
